@@ -1,9 +1,9 @@
 """市町別・建築タイプ区分別の戸数グラフ（charts/municipality-by-structure.svg）を作る。
 
 使い方: python scripts/make_chart.py
-data/construction-phases.geojson（工期ごとの戸数と建築タイプ）から集計する。
+data/construction-phases.csv（工期ごとの戸数と建築タイプ）から集計する。
 """
-import json
+import csv
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -15,12 +15,12 @@ INK, INK2, GRID = "#191919", "#666666", "#e4e4e4"
 
 
 def main():
-    feats = json.loads((ROOT / "data/construction-phases.geojson").read_text(encoding="utf-8"))["features"]
+    with open(ROOT / "data/construction-phases.csv", encoding="utf-8") as fp:
+        rows = list(csv.DictReader(fp))
     counts = {m: {t: 0 for t, _ in TYPES} for m in MUNI_ORDER}
-    as_of = feats[0]["properties"]["as_of"]
-    for f in feats:
-        p = f["properties"]
-        counts[p["municipality"]][p["structure_type"] or "区分なし（木造）"] += p["units"]
+    as_of = rows[0]["as_of"]
+    for p in rows:
+        counts[p["municipality"]][p["structure_type"] or "区分なし（木造）"] += int(p["units"])
     total = sum(sum(c.values()) for c in counts.values())
     vmax = max(sum(c.values()) for c in counts.values())
     step = 500
