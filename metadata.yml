@@ -89,6 +89,7 @@ attributes:
   - {name: event, type: string, description: 災害コード（アーカイブ共通。2024-noto-peninsula-eq。奥能登豪雨分も同じ）}
   - {name: disaster_name, type: string, description: 災害名（令和6年能登半島地震 / 令和6年奥能登豪雨）}
   - {name: prefecture, type: string, description: 都道府県}
+  - {name: status, type: string, description: 施工状況（全期完成 / 整備中。団地一覧の status と同じ）}
   - {name: completion_date, type: date, description: 完成日（全工期完成の最後の完成日）}
   - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
   - {name: as_of, type: date, description: データの更新日}

@@ -12,7 +12,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [data/housing-sites.geojson](data/housing-sites.geojson) | 団地の位置。164団地のポイント（JGD2011）。工期が複数ある団地は最初の工期の点。属性は位置に関する列に絞り、戸数・建築タイプなどは `estate_ids` で団地一覧と結合して得る |
+| [data/housing-sites.geojson](data/housing-sites.geojson) | 団地の位置。164団地のポイント（JGD2011）。工期が複数ある団地は最初の工期の点。属性は位置に関する列と施工状況（status）に絞り、戸数・建築タイプなどは `estate_ids` で団地一覧と結合して得る |
 | [data/housing-sites.csv](data/housing-sites.csv) | 団地一覧164行。工期をまとめた戸数・建築タイプ・着工日・完成日と代表点の緯度経度 |
 | [data/construction-phases.csv](data/construction-phases.csv) | 工期別一覧189行。石川県「着工済み団地一覧」の1行ごとに、戸数・建築タイプ・着工日・完成見込み・完成日・メモと、工期ごとの点の緯度経度。工期が1つだけの団地は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 市町別の団地数・戸数（災害別）と合計 |
@@ -200,6 +200,7 @@ first_listed は作成者が県の一覧で当該団地の記載を最初に確�
 | `event` | 文字列 | 災害コード（アーカイブ共通。2024-noto-peninsula-eq。奥能登豪雨分も同じ） |
 | `disaster_name` | 文字列 | 災害名（令和6年能登半島地震 / 令和6年奥能登豪雨） |
 | `prefecture` | 文字列 | 都道府県 |
+| `status` | 文字列 | 施工状況（全期完成 / 整備中。団地一覧の status と同じ） |
 | `completion_date` | 日付 | 完成日（全工期完成の最後の完成日） |
 | `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
 | `as_of` | 日付 | データの更新日 |

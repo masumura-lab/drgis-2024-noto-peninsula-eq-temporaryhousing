@@ -2,7 +2,7 @@
 
 ## 1.1.0 - 2026-12-12
 
-- ファイル構成を令和8年熊本地震のデータにそろえた。工期ごとの点（construction-phases.geojson）を、団地の位置（housing-sites.geojson、164点、属性は位置に関する列）と工期別一覧（construction-phases.csv、189行、工期ごとの緯度経度つき）に分けた。データの内容は変更なし
+- ファイル構成を令和8年熊本地震のデータにそろえた。工期ごとの点（construction-phases.geojson）を、団地の位置（housing-sites.geojson、164点、属性は位置に関する列と施工状況 status）と工期別一覧（construction-phases.csv、189行、工期ごとの緯度経度つき）に分けた。データの内容は変更なし
 - 旧データからの変換スクリプトをリポジトリから外した
 
 ## 1.0.0 - 2026-12-12
