@@ -12,31 +12,10 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [data/construction-phases.geojson](data/construction-phases.geojson) | 団地（工期）の位置。石川県「着工済み団地一覧」の1行を1点とする189点（JGD2011）。戸数・建築タイプ・着工日・完成日・メモなど、旧データの属性をすべて含む |
+| [data/housing-sites.geojson](data/housing-sites.geojson) | 団地の位置。164団地のポイント（JGD2011）。工期が複数ある団地は最初の工期の点。属性は位置に関する列に絞り、戸数・建築タイプなどは `estate_ids` で団地一覧と結合して得る |
 | [data/housing-sites.csv](data/housing-sites.csv) | 団地一覧164行。工期をまとめた戸数・建築タイプ・着工日・完成日と代表点の緯度経度 |
+| [data/construction-phases.csv](data/construction-phases.csv) | 工期別一覧189行。石川県「着工済み団地一覧」の1行ごとに、戸数・建築タイプ・着工日・完成見込み・完成日・メモと、工期ごとの点の緯度経度。工期が1つだけの団地は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 市町別の団地数・戸数（災害別）と合計 |
-| [scripts/convert_source.py](scripts/convert_source.py) | 旧リポジトリの GeoJSON からこの形式に変換したスクリプト |
-
-## 旧リポジトリとの対応
-
-2024年1月から [a-masumura/R06-Noto-Peninsula-EQ-temporary-housing](https://github.com/a-masumura/R06-Noto-Peninsula-EQ-temporary-housing) で公開してきたデータ（2026年3月5日更新版）を移行しました。列の対応は次のとおりです。
-
-| 旧データの列 | この形式の列 |
-| --- | --- |
-| 都道府県 / 自治体名 / 団地名 | `prefecture` / `municipality` / `name` |
-| 名称_非公式_（建設地） | `facility` |
-| 工期（1, 2 …） | `phase`（第1期, 第2期 …。工期が1つだけの団地は「一括」） |
-| 住所 / 戸数 | `address` / `units` |
-| 着工日_ / 完成見込み / 完成日_ | `start_date` / `expected_completion` / `completion_date`（日付は YYYY-MM-DD） |
-| 完成フラグ | `stage` |
-| 建築タイプ | `structure`（石川県の区分は `structure_type`） |
-| 災害名 | `disaster_name` |
-| 県管理仮設住宅団地ID | `pref_estate_id` |
-| 集会所の有無 | `has_meeting_room` |
-| 出典 / メモ | `first_listed` / `note` |
-| ObjectId / GlobalID | 削除（`phase_id` で識別） |
-
-仮設住宅データの共通列（`event`・`disaster_name`・`prefecture`・`completion_date`・`provision_end`）は、令和8年熊本地震のデータ（[drgis-2026-kumamoto-eq-temporaryhousing](https://github.com/masumura-lab/drgis-2026-kumamoto-eq-temporaryhousing)）とそろえています。
 
 ## 作成について
 
@@ -51,7 +30,7 @@
 
 164団地・7,168戸（能登半島地震159団地・6,882戸、奥能登豪雨5団地・286戸）を収録しています。すべて完成済みです。
 
-石川県「着工済み団地一覧」の1行（団地・工期）を1点とする位置データ（189点）、団地一覧、市町別集計の3つで構成します。2024年1月から作成者が個人のGitHubリポジトリで公開・更新してきたデータを、アーカイブの形式に移行したものです。
+団地の位置（164点）、団地一覧、工期別一覧（石川県「着工済み団地一覧」の1行ごと、189行）、市町別集計の4つで構成します。2024年1月から作成者が個人のGitHubリポジトリで公開・更新してきたデータを、アーカイブの形式に移行したものです。
 
 | 項目 | 内容 |
 |---|---|
@@ -59,7 +38,7 @@
 | 対象地域 | 七尾市、輪島市、珠洲市、羽咋市、内灘町、志賀町、宝達志水町、中能登町、穴水町、能登町 |
 | 対象時期 | 2024- |
 | 座標系（正本・GeoPackage） | EPSG:6668（GeoJSON は EPSG:4326） |
-| 版 | 1.0.0 |
+| 版 | 1.1.0 |
 | 作成者 | 益邑明伸（工学院大学） |
 | ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
 
@@ -67,8 +46,9 @@
 
 | ファイル | 内容 | ジオメトリ |
 |---|---|---|
-| `drgis-2024-noto-peninsula-eq-temporaryhousing.gpkg` のレイヤー `construction_phases_points` / `drgis-2024-noto-peninsula-eq-temporaryhousing_construction_phases_points.geojson` | 団地（工期）の位置 | Point |
+| `drgis-2024-noto-peninsula-eq-temporaryhousing.gpkg` のレイヤー `housing_sites_points` / `drgis-2024-noto-peninsula-eq-temporaryhousing_housing_sites_points.geojson` | 団地の位置 | Point |
 | `drgis-2024-noto-peninsula-eq-temporaryhousing.gpkg` のテーブル `housing_sites` / `drgis-2024-noto-peninsula-eq-temporaryhousing_housing_sites.csv` | 団地一覧 | 表（CSV） |
+| `drgis-2024-noto-peninsula-eq-temporaryhousing.gpkg` のテーブル `construction_phases` / `drgis-2024-noto-peninsula-eq-temporaryhousing_construction_phases.csv` | 工期別一覧 | 表（CSV） |
 | `drgis-2024-noto-peninsula-eq-temporaryhousing.gpkg` のテーブル `municipality_summary` / `drgis-2024-noto-peninsula-eq-temporaryhousing_municipality_summary.csv` | 市町別集計 | 表（CSV） |
 
 ## 元のデータ（出典資料）
@@ -95,13 +75,13 @@
 
 団地名と建築タイプは県の一覧に記載がないため、現地確認、新聞記事、県・市町のウェブサイト掲載資料で確認できたものを記載した。2026年1月に石川県提供資料に基づき県管理仮設住宅団地IDを追加し、建築タイプの分類を修正した。位置は2025年12月に石川県復旧状況見える化マップの「仮設住宅設置箇所」に基づき更新した。
 
-アーカイブへの移行にあたり、列名を英語にそろえ、座標を Web メルカトル（EPSG:3857）から JGD2011（EPSG:6668）の緯度経度に変換し、日付を YYYY-MM-DD 形式に統一した。同じ市町・同じ団地名の行を1団地にまとめて団地一覧（housing-sites.csv）を作った（「ヶ」と「ケ」の表記ゆれは同じ団地とみなした）。変換には scripts/convert_source.py を使った。
+アーカイブへの移行にあたり、列名を英語にそろえ、座標を Web メルカトル（EPSG:3857）から JGD2011（EPSG:6668）の緯度経度に変換し、日付を YYYY-MM-DD 形式に統一した。県の一覧の1行を工期別一覧（construction-phases.csv）の1行とし、同じ市町・同じ団地名の行を1団地にまとめて団地一覧（housing-sites.csv）と団地の位置（housing-sites.geojson）を作った（「ヶ」と「ケ」の表記ゆれは同じ団地とみなした）。団地の位置は最初の工期の点とし、工期ごとの点の緯度経度は工期別一覧に残した。
 
 2024年1月〜2026年3月のデータ作成・更新は作成者が行った。アーカイブ形式への移行、ダッシュボードの作成には Claude（Anthropic）を使用し、作成者が確認した。
 
 ### 精度・利用上の注意
 
-点は団地（工期）の敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。
+点・緯度経度は団地（工期）の敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。
 
 完成見込み（expected_completion）は県の一覧の記載の変遷をそのまま残しており、「◯月下旬（YYYY/MM/DD）」の括弧内の日付はその時点の県の一覧によることを示す。「←」の右側はそれ以前の見込み。
 
@@ -128,6 +108,7 @@ first_listed は作成者が県の一覧で当該団地の記載を最初に確�
 | 列名 | 型 | 説明 |
 |---|---|---|
 | `estate_id` | 文字列 | 団地ID（この一覧での照合用） |
+| `site_id` | 文字列 | 敷地ID。housing-sites.geojson（団地の位置）と結合できる |
 | `event` | 文字列 | 災害コード（アーカイブ共通。2024-noto-peninsula-eq） |
 | `disaster_name` | 文字列 | 災害名（令和6年能登半島地震 / 令和6年奥能登豪雨） |
 | `prefecture` | 文字列 | 都道府県 |
@@ -153,6 +134,42 @@ first_listed は作成者が県の一覧で当該団地の記載を最初に確�
 | `progress_source_url` | URL | 進捗の出典（石川県のページ） |
 | `map_url` | URL | 地理院地図で位置を表示するURL |
 
+### 表「工期別一覧」（`construction_phases`）の列
+
+1行が石川県「着工済み団地一覧」の1行（団地・工期）。工期が1つだけの団地は「一括」
+
+行を一意に識別する列：`phase_id`
+
+| 列名 | 型 | 説明 |
+|---|---|---|
+| `phase_id` | 文字列 | 工期ID（団地ID-連番） |
+| `estate_id` | 文字列 | 団地ID |
+| `pref_estate_id` | 文字列 | 県管理仮設住宅団地ID（石川県資料による。奥能登豪雨分は空欄） |
+| `event` | 文字列 | 災害コード（アーカイブ共通。2024-noto-peninsula-eq） |
+| `disaster_name` | 文字列 | 災害名 |
+| `prefecture` | 文字列 | 都道府県 |
+| `municipality` | 文字列 | 市町 |
+| `name` | 文字列 | 団地名（団地内の看板や市町の資料による） |
+| `facility` | 文字列 | 建設地（石川県の一覧の「建設地」） |
+| `phase` | 文字列 | 工期（一括 / 第1期 / 第2期 …。同じ団地名で複数行あり工期の記載がない場合は空欄） |
+| `address` | 文字列 | 所在地（石川県の一覧による） |
+| `units` | 整数 | 戸数（単位：戸） |
+| `structure` | 文字列 | 建築タイプ（例 従来型（プレハブ）、まちづくり型（木住協）） |
+| `structure_type` | 文字列 | 石川県の区分（従来型 / まちづくり型 / ふるさと回帰型。記載がない場合は空欄） |
+| `start_date` | 日付 | 着工日 |
+| `expected_completion` | 文字列 | 完成見込み（県の一覧の記載の変遷。表現のまま） |
+| `completion_date` | 日付 | 完成日 |
+| `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
+| `stage` | 文字列 | 施工状況（完成） |
+| `has_meeting_room` | 文字列 | 集会所の有無（有 / 無） |
+| `first_listed` | 文字列 | 作成者が石川県の一覧で最初に記載を確認した一覧の日付（例 石川県（2024/1/10）） |
+| `note` | 文字列 | メモ（新聞記事などの関連情報、作成時の注釈） |
+| `lat` | 数値 | 緯度（JGD2011、十進度。この工期の点） |
+| `lon` | 数値 | 経度（JGD2011、十進度。この工期の点） |
+| `as_of` | 日付 | データの更新日 |
+| `progress_source_url` | URL | 進捗の出典（石川県のページ） |
+| `map_url` | URL | 地理院地図で位置を表示するURL |
+
 ### 表「市町別集計」（`municipality_summary`）の列
 
 行を一意に識別する列：`municipality`
@@ -170,34 +187,22 @@ first_listed は作成者が県の一覧で当該団地の記載を最初に確�
 | `estates_meeting_room` | 整数 | 集会所のある団地数 |
 | `as_of` | 日付 | データの更新日 |
 
-### 団地（工期）の位置（`construction_phases_points`）の属性
+### 団地の位置（`housing_sites_points`）の属性
 
 | 列名 | 型 | 説明 |
 |---|---|---|
-| `phase_id` | 文字列 | 工期ID（団地ID-連番）。この点データでの一意のID |
-| `estate_id` | 文字列 | 団地ID。housing-sites.csv（団地一覧）と結合できる |
-| `pref_estate_id` | 文字列 | 県管理仮設住宅団地ID（石川県提供資料による。奥能登豪雨分は空欄） |
+| `site_id` | 文字列 | 敷地ID（このデータでは団地IDと同じ） |
+| `name` | 文字列 | 団地名 |
+| `facility` | 文字列 | 建設地（工期で異なる場合はセミコロン区切り） |
+| `location_municipality` | 文字列 | 所在地の市町 |
+| `address` | 文字列 | 所在地（工期で異なる場合はセミコロン区切り） |
+| `estate_ids` | 文字列 | この敷地にある団地のID。housing-sites.csv（団地一覧）の estate_id と結合すると、戸数・建築タイプなどが得られる |
 | `event` | 文字列 | 災害コード（アーカイブ共通。2024-noto-peninsula-eq。奥能登豪雨分も同じ） |
 | `disaster_name` | 文字列 | 災害名（令和6年能登半島地震 / 令和6年奥能登豪雨） |
 | `prefecture` | 文字列 | 都道府県 |
-| `municipality` | 文字列 | 市町 |
-| `name` | 文字列 | 団地名（団地内の看板や市町の資料による） |
-| `facility` | 文字列 | 建設地（石川県の一覧の「建設地」。公園・学校・グラウンドなど） |
-| `phase` | 文字列 | 工期（一括 / 第1期 / 第2期 …。同じ団地名で複数行あり工期の記載がない場合は空欄） |
-| `address` | 文字列 | 所在地（石川県の一覧による） |
-| `units` | 整数 | 戸数 |
-| `structure` | 文字列 | 建築タイプ（例 従来型（プレハブ）、まちづくり型（木住協）、ふるさと回帰型（木住協）） |
-| `structure_type` | 文字列 | 石川県の区分（従来型 / まちづくり型 / ふるさと回帰型。区分の記載がない場合は空欄） |
-| `start_date` | 日付 | 着工日 |
-| `expected_completion` | 文字列 | 完成見込み（県の一覧の記載の変遷。表現のまま） |
-| `completion_date` | 日付 | 完成日 |
+| `completion_date` | 日付 | 完成日（全工期完成の最後の完成日） |
 | `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
-| `stage` | 文字列 | 施工状況（完成） |
-| `has_meeting_room` | 文字列 | 集会所の有無（有 / 無） |
-| `first_listed` | 文字列 | 作成者が石川県の一覧で最初に記載を確認した一覧の日付（例 石川県（2024/1/10）） |
-| `note` | 文字列 | メモ（新聞記事などの関連情報、作成時の注釈） |
 | `as_of` | 日付 | データの更新日 |
-| `progress_source_url` | URL | 進捗の出典（石川県のページ） |
 | `map_url` | URL | 地理院地図で位置を表示するURL |
 
 ## 関連情報
@@ -209,3 +214,25 @@ first_listed は作成者が県の一覧で当該団地の記載を最初に確�
 出典として「災害復興GISデータアーカイブ」と記載してください。論文等では CITATION.cff（GitHub の「Cite this repository」）または DOI を使ってください。
 
 <!-- drgis:metadata:end -->
+
+## 旧リポジトリとの対応
+
+2024年1月から [a-masumura/R06-Noto-Peninsula-EQ-temporary-housing](https://github.com/a-masumura/R06-Noto-Peninsula-EQ-temporary-housing) で公開してきたデータ（2026年3月5日更新版）を移行しました。旧データの1地物は工期別一覧（construction-phases.csv）の1行に当たります。列の対応は次のとおりです。
+
+| 旧データの列 | この形式の列 |
+| --- | --- |
+| 都道府県 / 自治体名 / 団地名 | `prefecture` / `municipality` / `name` |
+| 名称_非公式_（建設地） | `facility` |
+| 工期（1, 2 …） | `phase`（第1期, 第2期 …。工期が1つだけの団地は「一括」） |
+| 住所 / 戸数 | `address` / `units` |
+| 着工日_ / 完成見込み / 完成日_ | `start_date` / `expected_completion` / `completion_date`（日付は YYYY-MM-DD） |
+| 完成フラグ | `stage` |
+| 建築タイプ | `structure`（石川県の区分は `structure_type`） |
+| 災害名 | `disaster_name` |
+| 県管理仮設住宅団地ID | `pref_estate_id` |
+| 集会所の有無 | `has_meeting_room` |
+| 出典 / メモ | `first_listed` / `note` |
+| 座標（EPSG:3857） | `lat` / `lon`（JGD2011 の緯度経度） |
+| ObjectId / GlobalID | 削除（工期別一覧の `phase_id` で識別） |
+
+仮設住宅データの共通列（`event`・`disaster_name`・`prefecture`・`completion_date`・`provision_end`）は、令和8年熊本地震のデータ（[drgis-2026-kumamoto-eq-temporaryhousing](https://github.com/masumura-lab/drgis-2026-kumamoto-eq-temporaryhousing)）とそろえています。

@@ -60,21 +60,19 @@ function renderSummary(estates, municipalities, asOf) {
   }));
 }
 
-function popupFor(point) {
-  const p = point.properties;
+function popupFor(row) {
   const container = element("div");
-  const title = element("strong", p.name + (p.phase && p.phase !== "一括" ? "（" + p.phase + "）" : ""), "popup-title");
   container.append(
-    title,
-    element("p", [p.municipality, p.facility].filter(Boolean).join("　")),
-    element("p", p.address),
-    element("p", numeral(p.units, "戸") + "　" + (p.structure || "")),
-    element("p", "着工 " + dateText(p.start_date) + "　完成 " + dateText(p.completion_date))
+    element("strong", row.name, "popup-title"),
+    element("p", [row.municipality, row.facility.split(";").join("／")].filter(Boolean).join("　")),
+    element("p", row.address.split(";").join("／")),
+    element("p", numeral(row.units, "戸") + (row.n_phases > 1 ? "（" + row.n_phases + "工期）" : "") + "　" + row.structure.split(";").join("／")),
+    element("p", "着工 " + dateText(row.start_date) + "　完成 " + dateText(row.completion_date))
   );
-  if (p.disaster_name === RAIN) container.append(element("p", RAIN, "popup-note"));
-  if (p.has_meeting_room === "有") container.append(element("p", "集会所あり", "popup-note"));
+  if (isRain(row)) container.append(element("p", RAIN, "popup-note"));
+  if (row.has_meeting_room === "有") container.append(element("p", "集会所あり", "popup-note"));
   const links = element("p", null, "popup-links");
-  const mapLink = sourceLink(p.map_url, "地理院地図");
+  const mapLink = sourceLink(row.map_url, "地理院地図");
   if (mapLink) links.append(mapLink);
   container.append(links);
   return container;
@@ -101,23 +99,19 @@ function drawMap(mapState, estates) {
   const { map, layer, markers } = mapState;
   layer.clearLayers();
   markers.clear();
-  for (const estate of estates) {
-    const list = [];
-    for (const point of estate.points) {
-      const [lon, lat] = point.geometry.coordinates;
-      const p = point.properties;
-      const rain = p.disaster_name === RAIN;
-      const icon = L.divIcon({ html: "<span></span>", className: rain ? "site-marker rain" : "site-marker", iconSize: [22, 22] });
-      const title = p.name + (p.phase && p.phase !== "一括" ? " " + p.phase : "") + (rain ? "（奥能登豪雨）" : "");
-      const marker = L.marker([lat, lon], { icon, title, alt: title })
-        .bindPopup(popupFor(point))
-        .addTo(layer);
-      marker.getElement()?.setAttribute("aria-label", title);
-      list.push(marker);
-    }
-    markers.set(estate, list);
+  for (const row of estates) {
+    if (!row.site) continue;
+    const [lon, lat] = row.site.geometry.coordinates;
+    const rain = isRain(row);
+    const icon = L.divIcon({ html: "<span></span>", className: rain ? "site-marker rain" : "site-marker", iconSize: [22, 22] });
+    const title = row.name + (rain ? "（奥能登豪雨）" : "");
+    const marker = L.marker([lat, lon], { icon, title, alt: title })
+      .bindPopup(popupFor(row))
+      .addTo(layer);
+    marker.getElement()?.setAttribute("aria-label", title);
+    markers.set(row, marker);
   }
-  if (layer.getLayers().length) map.fitBounds(layer.getBounds(), { padding: [28, 28], maxZoom: 14, animate: false });
+  if (markers.size) map.fitBounds(layer.getBounds(), { padding: [28, 28], maxZoom: 14, animate: false });
 }
 
 function estateRow(row, mapState) {
@@ -140,16 +134,12 @@ function estateRow(row, mapState) {
     button.type = "button";
     button.setAttribute("aria-label", row.name + "を地図で表示");
     button.addEventListener("click", () => {
-      const list = mapState.markers.get(row);
-      if (!list || !list.length) return;
+      const marker = mapState.markers.get(row);
+      if (!marker) return;
       byId("map").scrollIntoView({ block: "center" });
-      if (list.length > 1) {
-        mapState.map.fitBounds(L.featureGroup(list).getBounds(), { padding: [40, 40], maxZoom: 16, animate: false });
-      } else {
-        mapState.map.setView(list[0].getLatLng(), 16, { animate: false });
-      }
-      list[0].openPopup();
-      list[0].getElement()?.focus({ preventScroll: true });
+      mapState.map.setView(marker.getLatLng(), 16, { animate: false });
+      marker.openPopup();
+      marker.getElement()?.focus({ preventScroll: true });
     });
     actions.append(button);
   } else {
@@ -193,18 +183,13 @@ function addOptions(select, values) {
 }
 
 function showEstates([collection, rows]) {
-  const pointsByEstate = new Map();
-  for (const point of collection.features) {
-    const id = point.properties.estate_id;
-    if (!pointsByEstate.has(id)) pointsByEstate.set(id, []);
-    pointsByEstate.get(id).push(point);
-  }
+  const sites = new Map(collection.features.map((site) => [site.properties.site_id, site]));
   const estates = rows.map((row) => ({
     ...row,
     units: Number(row.units),
     n_phases: Number(row.n_phases),
     types: row.structure_type ? row.structure_type.split(";") : [NO_TYPE],
-    points: pointsByEstate.get(row.estate_id) || []
+    site: sites.get(row.site_id)
   }));
   const municipalities = [...new Set(estates.map((row) => row.municipality))];
   renderSummary(estates, municipalities, rows[0].as_of);
@@ -253,7 +238,7 @@ function load(url, parse) {
 }
 
 Promise.all([
-  load("data/construction-phases.geojson", (response) => response.json()),
+  load("data/housing-sites.geojson", (response) => response.json()),
   load("data/housing-sites.csv", (response) => response.text().then(parseCsv))
 ])
   .then(showEstates)

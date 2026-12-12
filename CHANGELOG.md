@@ -1,5 +1,10 @@
 # 更新履歴
 
+## 1.1.0 - 2026-12-12
+
+- ファイル構成を令和8年熊本地震のデータにそろえた。工期ごとの点（construction-phases.geojson）を、団地の位置（housing-sites.geojson、164点、属性は位置に関する列）と工期別一覧（construction-phases.csv、189行、工期ごとの緯度経度つき）に分けた。データの内容は変更なし
+- 旧データからの変換スクリプトをリポジトリから外した
+
 ## 1.0.0 - 2026-12-12
 
 - 災害復興GISデータアーカイブの形式に移行（旧リポジトリ a-masumura/R06-Noto-Peninsula-EQ-temporary-housing の 2026年3月5日更新版から）
