@@ -78,6 +78,7 @@
 - 石川県 建築住宅課の記者発表資料（令和5年度） https://www.pref.ishikawa.lg.jp/kisya/r5/kentikuzyuutaku.html
 - 石川県「石川県復旧状況見える化マップ」の「仮設住宅設置箇所」（2025年12月確認、位置の更新に使用） https://experience.arcgis.com/experience/f36fb743bcac4a1a979d93be3dcf0bd2
 - 石川県提供資料（県管理仮設住宅団地ID・建築タイプの分類、2026年1月）
+- 石川県資料「戸あたり単価_R6能登半島地震建設型仮設住宅関係」（2025年11月28日、団地IDの照合に使用）
 - ゼンリン「石川県応急仮設住宅マップ」（団地名） https://www.zenrin.co.jp/product/article/noto_kasetsu_map/index.html
 - 穴水町「応急仮設住宅（建設型）について」（団地名） https://www.town.anamizu.lg.jp/site/r6notohantojishin/104081.html
 - 七尾市「建設型応急住宅について」（団地名・建築タイプ） https://www.city.nanao.lg.jp/toshikenchiku/oukyuukasetujuutaku.html
@@ -106,7 +107,7 @@
 
 first_listed は作成者が県の一覧で当該団地の記載を最初に確認した際の一覧の日付で、必ずしも初出とは限らない。
 
-県管理仮設住宅団地ID（pref_estate_id）は、浦上第1団地と小伊勢町第1団地の2行がともに W-18 となっている（提供資料の記載のまま）。奥能登豪雨の5団地はIDがない。
+県管理仮設住宅団地ID（pref_estate_id）は、石川県資料「戸あたり単価_R6能登半島地震建設型仮設住宅関係」（2025年11月28日）の団地ID（184件）と、市町・建設地・所在地・戸数で照合して一致を確認した。旧データで W-18 となっていた小伊勢町第1団地は、この資料により W-13 に訂正した。奥能登豪雨の5団地はIDがない。
 
 建築タイプ（structure）の「従来型」「まちづくり型」「ふるさと回帰型」は石川県の区分で、括弧内は作成者が確認した工法・供給団体。奥能登豪雨の5団地は「木造」とのみ記載。
 

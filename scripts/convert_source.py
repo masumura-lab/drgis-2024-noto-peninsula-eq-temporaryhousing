@@ -29,6 +29,8 @@ SOURCE_URL = {
 }
 # 全国地方公共団体コード順
 MUNI_ORDER = ["七尾市", "輪島市", "珠洲市", "羽咋市", "内灘町", "志賀町", "宝達志水町", "中能登町", "穴水町", "能登町"]
+# 旧データの県管理仮設住宅団地IDの誤りの訂正（石川県資料「戸あたり単価_R6能登半島地震建設型仮設住宅関係（20251128）」と照合）
+PREF_ID_FIX = {("輪島市", "小伊勢町第1団地"): ("W-18", "W-13")}
 TO_JGD = Transformer.from_crs(3857, 6668, always_xy=True)
 
 
@@ -58,6 +60,12 @@ def structure_type(s):
     return ""
 
 
+def fix_id(p):
+    pid = text(p["県管理仮設住宅団地ID"])
+    old, new = PREF_ID_FIX.get((text(p["自治体名"]), text(p["団地名"])), (None, None))
+    return new if pid == old else pid
+
+
 def name_key(s):
     return s.replace("ヶ", "ケ")
 
@@ -74,7 +82,7 @@ def main(src, as_of):
         st = text(p["建築タイプ"])
         phases.append({
             "object_id": p["ObjectId"],
-            "pref_estate_id": text(p["県管理仮設住宅団地ID"]),
+            "pref_estate_id": fix_id(p),
             "event": EVENT,
             "disaster_name": disaster,
             "prefecture": text(p["都道府県"]),
