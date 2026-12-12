@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="528" viewBox="0 0 780 528" role="img" aria-labelledby="title description">
   <title id="title">令和6年能登半島地震・奥能登豪雨の建設型応急住宅 市町別・建築タイプ区分別の戸数</title>
-  <desc id="description">七尾市 575戸（従来型575）、輪島市 3,161戸（従来型1,795・まちづくり型1,102・区分なし（木造）264）、珠洲市 1,740戸（従来型1,427・まちづくり型288・ふるさと回帰型3・区分なし（木造）22）、羽咋市 67戸（従来型67）、内灘町 95戸（従来型75・ふるさと回帰型20）、志賀町 393戸（従来型235・まちづくり型158）、宝達志水町 4戸（ふるさと回帰型4）、中能登町 30戸（従来型30）、穴水町 532戸（従来型504・まちづくり型22・ふるさと回帰型6）、能登町 571戸（従来型571）。計7,168戸。</desc>
+  <desc id="description">七尾市 575戸（従来型575）、輪島市 3,161戸（従来型1,795・まちづくり型1,102・豪雨災害（木造）264）、珠洲市 1,740戸（従来型1,427・まちづくり型288・ふるさと回帰型3・豪雨災害（木造）22）、羽咋市 67戸（従来型67）、内灘町 95戸（従来型75・ふるさと回帰型20）、志賀町 393戸（従来型235・まちづくり型158）、宝達志水町 4戸（ふるさと回帰型4）、中能登町 30戸（従来型30）、穴水町 532戸（従来型504・まちづくり型22・ふるさと回帰型6）、能登町 571戸（従来型571）。計7,168戸。</desc>
   <rect width="780" height="528" fill="#FFFFFF"/>
   <g font-family="Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" fill="#191919">
     <text x="24" y="35" font-size="22" font-weight="700">市町別・建築タイプ区分別の建設型応急住宅</text>
@@ -13,7 +13,7 @@
     <rect x="246" y="84" width="14" height="14" rx="3" fill="#00b894"/>
     <text x="266" y="96" font-size="14">ふるさと回帰型</text>
     <rect x="392" y="84" width="14" height="14" rx="3" fill="#f2a600"/>
-    <text x="412" y="96" font-size="14">区分なし（木造）</text>
+    <text x="412" y="96" font-size="14">豪雨災害（木造）</text>
     <line x1="120.00" y1="124" x2="120.00" y2="472" stroke="#e4e4e4"/>
     <text x="120.00" y="492" text-anchor="middle" font-size="12" fill="#666666">0</text>
     <line x1="204.29" y1="124" x2="204.29" y2="472" stroke="#e4e4e4"/>
@@ -37,13 +37,13 @@
     <text x="108" y="183" text-anchor="end" font-size="14">輪島市</text>
     <rect x="120.00" y="166" width="300.59" height="24" fill="#257de0"><title>輪島市 従来型 1,795戸</title></rect>
     <rect x="422.59" y="166" width="183.77" height="24" fill="#f47230"><title>輪島市 まちづくり型 1,102戸</title></rect>
-    <path d="M608.35,166 h40.50 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-40.50 z" fill="#f2a600"><title>輪島市 区分なし（木造） 264戸</title></path>
+    <path d="M608.35,166 h40.50 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-40.50 z" fill="#f2a600"><title>輪島市 豪雨災害（木造） 264戸</title></path>
     <text x="660.85" y="183" font-size="14" font-weight="700">3,161</text>
     <text x="108" y="217" text-anchor="end" font-size="14">珠洲市</text>
     <rect x="120.00" y="200" width="238.55" height="24" fill="#257de0"><title>珠洲市 従来型 1,427戸</title></rect>
     <rect x="360.55" y="200" width="46.55" height="24" fill="#f47230"><title>珠洲市 まちづくり型 288戸</title></rect>
     <rect x="409.10" y="200" width="1.00" height="24" fill="#00b894"><title>珠洲市 ふるさと回帰型 3戸</title></rect>
-    <rect x="409.61" y="200" width="3.71" height="24" fill="#f2a600"><title>珠洲市 区分なし（木造） 22戸</title></rect>
+    <rect x="409.61" y="200" width="3.71" height="24" fill="#f2a600"><title>珠洲市 豪雨災害（木造） 22戸</title></rect>
     <text x="421.31" y="217" font-size="14" font-weight="700">1,740</text>
     <text x="108" y="251" text-anchor="end" font-size="14">羽咋市</text>
     <path d="M120.00,234 h7.29 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-7.29 z" fill="#257de0"><title>羽咋市 従来型 67戸</title></path>
@@ -70,6 +70,6 @@
     <text x="108" y="455" text-anchor="end" font-size="14">能登町</text>
     <path d="M120.00,438 h92.25 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-92.25 z" fill="#257de0"><title>能登町 従来型 571戸</title></path>
     <text x="224.25" y="455" font-size="14" font-weight="700">571</text>
-    <text x="24" y="516" font-size="12" fill="#666666">石川県の区分（従来型・まちづくり型・ふるさと回帰型）。奥能登豪雨の5団地は区分の記載がなく「木造」。</text>
+    <text x="24" y="516" font-size="12" fill="#666666">石川県の区分（従来型・まちづくり型・ふるさと回帰型）。豪雨災害（木造）は奥能登豪雨の5団地（県の区分の記載なし）。</text>
   </g>
 </svg>

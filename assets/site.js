@@ -4,7 +4,7 @@ const byId = (id) => document.getElementById(id);
 const formatNumber = new Intl.NumberFormat("ja-JP");
 const formatDate = new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "UTC" });
 const RAIN = "令和6年奥能登豪雨";
-const NO_TYPE = "区分なし（木造）";
+const NO_TYPE = "豪雨災害（木造）";
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
