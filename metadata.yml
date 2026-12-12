@@ -15,7 +15,7 @@ description:
 event: 2024-noto-peninsula-eq
 regions: [七尾市, 輪島市, 珠洲市, 羽咋市, 内灘町, 志賀町, 宝達志水町, 中能登町, 穴水町, 能登町]
 period: "2024-"
-version: 1.1.0
+version: 1.1.1
 release_date: "2026-12-12"
 concept_doi: null               # 初回リリース後に Zenodo の Concept DOI を記入（以後変えない）
 
