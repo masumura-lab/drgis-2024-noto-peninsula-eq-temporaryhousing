@@ -3,7 +3,7 @@
 [災害復興GISデータアーカイブ](https://masumura-lab.jp/dr_gis/) のデータセットです。令和6年能登半島地震と令和6年奥能登豪雨で石川県が整備した建設型応急住宅（いわゆる仮設住宅）を、**164団地・7,168戸**（能登半島地震159団地・6,882戸、奥能登豪雨5団地・286戸）収録しています。すべて完成済みです。
 
 - 最新版のダウンロード：[Releases](../../releases/latest)
-- ダッシュボード（地図・一覧）：https://masumura-lab.jp/dr_gis_test/dashboards/2024noto/（GitHub Pages 版：https://masumura-lab.github.io/drgis-2024-noto-peninsula-eq-temporaryhousing/）
+- ダッシュボード（地図・一覧）：https://masumura-lab.jp/dr_gis/dashboards/2024noto/（GitHub Pages 版：https://masumura-lab.github.io/drgis-2024-noto-peninsula-eq-temporaryhousing/）
 - ライセンス：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
 - DOI：[10.5281/zenodo.25114643](https://doi.org/10.5281/zenodo.25114643)（すべての版に共通）
 - 引用：このリポジトリの「Cite this repository」または上の DOI を使ってください
@@ -39,7 +39,7 @@
 | 対象地域 | 七尾市、輪島市、珠洲市、羽咋市、内灘町、志賀町、宝達志水町、中能登町、穴水町、能登町 |
 | 対象時期 | 2024- |
 | 座標系（正本・GeoPackage） | EPSG:6668（GeoJSON は EPSG:4326） |
-| 版 | 1.2.1 |
+| 版 | 1.2.2 |
 | 作成者 | 益邑明伸（工学院大学）、前山倫子 |
 | ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
 | DOI | [10.5281/zenodo.25114643](https://doi.org/10.5281/zenodo.25114643) |
@@ -247,7 +247,7 @@
 
 ## 関連情報
 
-- 地図：[令和6年能登半島地震・奥能登豪雨の建設型応急住宅団地（ダッシュボード）](https://masumura-lab.jp/dr_gis_test/dashboards/2024noto/)
+- 地図：[令和6年能登半島地震・奥能登豪雨の建設型応急住宅団地（ダッシュボード）](https://masumura-lab.jp/dr_gis/dashboards/2024noto/)
 
 ## 引用
 

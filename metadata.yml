@@ -15,7 +15,7 @@ description:
 event: 2024-noto-peninsula-eq
 regions: [七尾市, 輪島市, 珠洲市, 羽咋市, 内灘町, 志賀町, 宝達志水町, 中能登町, 穴水町, 能登町]
 period: "2024-"
-version: 1.2.1
+version: 1.2.2
 release_date: "2026-12-12"
 concept_doi: 10.5281/zenodo.25114643
 
@@ -207,6 +207,6 @@ tables:
 extra_assets: []
 related_maps:
   - title: 令和6年能登半島地震・奥能登豪雨の建設型応急住宅団地（ダッシュボード）
-    url: https://masumura-lab.jp/dr_gis_test/dashboards/2024noto/
+    url: https://masumura-lab.jp/dr_gis/dashboards/2024noto/
 related_publications: []
 keywords: [令和6年能登半島地震, 令和6年奥能登豪雨, 応急仮設住宅, 建設型応急住宅, 災害復興, 石川県, GIS]
