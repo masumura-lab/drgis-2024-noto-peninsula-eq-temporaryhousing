@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 MUNI_ORDER = ["七尾市", "輪島市", "珠洲市", "羽咋市", "内灘町", "志賀町", "宝達志水町", "中能登町", "穴水町", "能登町"]
 # 色は区分に固定（順位で変えない）。CVD 検証済みの4色
-TYPES = [("従来型", "#257de0"), ("まちづくり型", "#f47230"), ("ふるさと回帰型", "#00b894"), ("区分なし（木造）", "#f2a600")]
+TYPES = [("従来型", "#257de0"), ("まちづくり型", "#f47230"), ("ふるさと回帰型", "#00b894"), ("豪雨災害（木造）", "#f2a600")]
 INK, INK2, GRID = "#191919", "#666666", "#e4e4e4"
 
 
@@ -20,7 +20,7 @@ def main():
     counts = {m: {t: 0 for t, _ in TYPES} for m in MUNI_ORDER}
     as_of = rows[0]["as_of"]
     for p in rows:
-        counts[p["municipality"]][p["structure_type"] or "区分なし（木造）"] += int(p["units"])
+        counts[p["municipality"]][p["structure_type"] or "豪雨災害（木造）"] += int(p["units"])
     total = sum(sum(c.values()) for c in counts.values())
     vmax = max(sum(c.values()) for c in counts.values())
     step = 500
@@ -75,7 +75,7 @@ def main():
                 out.append(f'    <rect x="{x1:.2f}" y="{y}" width="{w:.2f}" height="{bar_h}" fill="{color}"><title>{m} {escape(t)} {v:,}戸</title></rect>')
             x0 += v
         out.append(f'    <text x="{sx(x0) + 8:.2f}" y="{y + 17}" font-size="14" font-weight="700">{x0:,}</text>')
-    out.append(f'    <text x="24" y="{H - 12}" font-size="12" fill="{INK2}">石川県の区分（従来型・まちづくり型・ふるさと回帰型）。奥能登豪雨の5団地は区分の記載がなく「木造」。</text>')
+    out.append(f'    <text x="24" y="{H - 12}" font-size="12" fill="{INK2}">石川県の区分（従来型・まちづくり型・ふるさと回帰型）。豪雨災害（木造）は奥能登豪雨の5団地（県の区分の記載なし）。</text>')
     out += ["  </g>", "</svg>", ""]
     (ROOT / "charts/municipality-by-structure.svg").write_text("\n".join(out), encoding="utf-8")
     print("wrote charts/municipality-by-structure.svg", total)
