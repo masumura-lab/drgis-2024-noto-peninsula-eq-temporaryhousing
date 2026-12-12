@@ -1,0 +1,164 @@
+# 災害復興GISデータアーカイブ データセットのメタデータ
+# このファイルから、サイトの個別ページ・CITATION.cff・.zenodo.json・README の説明欄が自動生成されます。
+
+id: drgis-2024-noto-peninsula-eq-temporaryhousing
+title:
+  ja: 令和6年能登半島地震・奥能登豪雨の建設型応急住宅団地
+  en: Construction-type emergency temporary housing estates after the 2024 Noto Peninsula Earthquake and the 2024 Oku-Noto heavy rain
+description:
+  ja: |
+    令和6年能登半島地震と令和6年奥能登豪雨（2024年9月20日からの大雨）で石川県が整備した建設型応急住宅（いわゆる仮設住宅）の団地について、石川県の公表資料と市町の資料、現地確認をもとに、所在地・建築タイプ・戸数・着工日・完成日などを整理したデータです。
+    164団地・7,168戸（能登半島地震159団地・6,882戸、奥能登豪雨5団地・286戸）を収録しています。すべて完成済みです。
+    石川県「着工済み団地一覧」の1行（団地・工期）を1点とする位置データ（189点）、団地一覧、市町別集計の3つで構成します。2024年1月から作成者が個人のGitHubリポジトリで公開・更新してきたデータを、アーカイブの形式に移行したものです。
+  en: |
+    Locations and attributes of construction-type emergency temporary housing estates built by Ishikawa Prefecture after the 2024 Noto Peninsula Earthquake and the September 2024 Oku-Noto heavy rain (164 estates, 7,168 units), compiled from prefectural and municipal releases and field checks. Migrated from the author's repository maintained since January 2024.
+event: 2024-noto-peninsula-eq
+regions: [七尾市, 輪島市, 珠洲市, 羽咋市, 内灘町, 志賀町, 宝達志水町, 中能登町, 穴水町, 能登町]
+period: "2024-"
+version: 1.0.0
+release_date: "2026-12-12"
+concept_doi: null               # 初回リリース後に Zenodo の Concept DOI を記入（以後変えない）
+
+creators:
+  - family_name: 益邑
+    given_name: 明伸
+    affiliation: 工学院大学
+contributors: []
+
+license: CC-BY-4.0
+citation_text: 「災害復興GISデータアーカイブ」
+
+sources:
+  - text: 石川県「応急仮設住宅（建設型）について（災害救助法：令和6年（2024年）能登半島地震）」掲載の「着工済み団地一覧」「応急仮設住宅の進捗状況」（2024年1月〜2024年12月の各回）
+    url: https://www.pref.ishikawa.lg.jp/kenju/saigai/r6oukyuukasetsujyuutaku.html
+  - text: 石川県「応急仮設住宅（建設型）について（災害救助法：令和6年（2024年）奥能登豪雨）」掲載の「応急仮設住宅の進捗状況」（2024年11月〜2025年3月の各回）
+    url: https://www.pref.ishikawa.lg.jp/kenju/saigai/r6okunotogouukensetsugataoukyuu.html
+  - text: 石川県 建築住宅課の記者発表資料（令和5年度）
+    url: https://www.pref.ishikawa.lg.jp/kisya/r5/kentikuzyuutaku.html
+  - text: 石川県「石川県復旧状況見える化マップ」の「仮設住宅設置箇所」（2025年12月確認、位置の更新に使用）
+    url: https://experience.arcgis.com/experience/f36fb743bcac4a1a979d93be3dcf0bd2
+  - text: 石川県提供資料（県管理仮設住宅団地ID・建築タイプの分類、2026年1月）
+  - text: 石川県資料「戸あたり単価_R6能登半島地震建設型仮設住宅関係」（2025年11月28日、団地IDの照合に使用）
+  - text: ゼンリン「石川県応急仮設住宅マップ」（団地名）
+    url: https://www.zenrin.co.jp/product/article/noto_kasetsu_map/index.html
+  - text: 穴水町「応急仮設住宅（建設型）について」（団地名）
+    url: https://www.town.anamizu.lg.jp/site/r6notohantojishin/104081.html
+  - text: 七尾市「建設型応急住宅について」（団地名・建築タイプ）
+    url: https://www.city.nanao.lg.jp/toshikenchiku/oukyuukasetujuutaku.html
+  - text: 内灘町「建設型応急住宅の申込受付について」（位置図・団地名・建築タイプ）
+    url: https://www.town.uchinada.lg.jp/site/earthquake/15940.html
+  - text: 志賀町「応急仮設住宅の入居申込について」（位置図・団地名・建築タイプ）
+    url: https://www.town.shika.lg.jp/machiseibi/toshikeikaku/kasetsu_moushikomi.html
+  - text: 珠洲市「応急仮設住宅」（各団地の現場写真）
+    url: https://www.city.suzu.lg.jp/life/3/30/174/
+  - text: 珠洲市「復興公営住宅の整備」（珠洲市賃貸住宅への転用予定団地）
+    url: https://www.city.suzu.lg.jp/soshiki/5/21278.html
+  - text: 羽咋市「建設型応急住宅(プレハブ住宅)の入居申込みについて」（間取り図）
+    url: https://www.city.hakui.lg.jp/sumai_kankyou_anzen/sumai/4/15125.html
+  - text: 能登町「応急仮設住宅建設情報」
+    url: https://www.town.noto.lg.jp/www/info/detail.jsp?common_id=20932
+method: |
+  石川県が公表する「着工済み団地一覧」「応急仮設住宅の進捗状況」（PDF）の各回を、2024年1月から毎週程度確認し、1行ずつ位置を付けてGISデータ化した。データの単位は県の一覧の区分にそろえ、同じ建設地でも着工日・完成日が異なる場合は別の行（工期）とした（2024年4月9日更新分から。それ以前は住所が同じ用地を1か所としていた）。
+  団地名と建築タイプは県の一覧に記載がないため、現地確認、新聞記事、県・市町のウェブサイト掲載資料で確認できたものを記載した。2026年1月に石川県提供資料に基づき県管理仮設住宅団地IDを追加し、建築タイプの分類を修正した。位置は2025年12月に石川県復旧状況見える化マップの「仮設住宅設置箇所」に基づき更新した。
+  アーカイブへの移行にあたり、列名を英語にそろえ、座標を Web メルカトル（EPSG:3857）から JGD2011（EPSG:6668）の緯度経度に変換し、日付を YYYY-MM-DD 形式に統一した。同じ市町・同じ団地名の行を1団地にまとめて団地一覧（housing-sites.csv）を作った（「ヶ」と「ケ」の表記ゆれは同じ団地とみなした）。変換には scripts/convert_source.py を使った。
+  2024年1月〜2026年3月のデータ作成・更新は作成者が行った。アーカイブ形式への移行、ダッシュボードの作成には Claude（Anthropic）を使用し、作成者が確認した。
+accuracy: |
+  点は団地（工期）の敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。
+  完成見込み（expected_completion）は県の一覧の記載の変遷をそのまま残しており、「◯月下旬（YYYY/MM/DD）」の括弧内の日付はその時点の県の一覧によることを示す。「←」の右側はそれ以前の見込み。
+  first_listed は作成者が県の一覧で当該団地の記載を最初に確認した際の一覧の日付で、必ずしも初出とは限らない。
+  県管理仮設住宅団地ID（pref_estate_id）は、石川県資料「戸あたり単価_R6能登半島地震建設型仮設住宅関係」（2025年11月28日）の団地ID（184件）と、市町・建設地・所在地・戸数で照合して一致を確認した。旧データで W-18 となっていた小伊勢町第1団地は、この資料により W-13 に訂正した。奥能登豪雨の5団地はIDがない。
+  建築タイプ（structure）の「従来型」「まちづくり型」「ふるさと回帰型」は石川県の区分で、括弧内は作成者が確認した工法・供給団体。奥能登豪雨の5団地は「木造」とのみ記載。
+  供与終了時期（provision_end）は団地ごとの公表がないため空欄。
+  賃貸型応急住宅（みなし仮設）、自治体が独自に整備した住宅、産業用仮設施設は対象外。
+  2026年3月5日の更新（珠洲市賃貸住宅への転用予定団地の注記）以降の変更は反映していない。
+crs: 6668                       # JGD2011（地理座標）
+
+files:
+  - id: construction_phases_points
+    path: data/construction-phases.geojson
+    title: 団地（工期）の位置
+    geometry_type: Point
+
+attributes:
+  - {name: phase_id, type: string, description: "工期ID（団地ID-連番）。この点データでの一意のID"}
+  - {name: estate_id, type: string, description: 団地ID。housing-sites.csv（団地一覧）と結合できる}
+  - {name: pref_estate_id, type: string, description: 県管理仮設住宅団地ID（石川県提供資料による。奥能登豪雨分は空欄）}
+  - {name: event, type: string, description: 災害コード（アーカイブ共通。2024-noto-peninsula-eq。奥能登豪雨分も同じ）}
+  - {name: disaster_name, type: string, description: 災害名（令和6年能登半島地震 / 令和6年奥能登豪雨）}
+  - {name: prefecture, type: string, description: 都道府県}
+  - {name: municipality, type: string, description: 市町}
+  - {name: name, type: string, description: 団地名（団地内の看板や市町の資料による）}
+  - {name: facility, type: string, description: 建設地（石川県の一覧の「建設地」。公園・学校・グラウンドなど）}
+  - {name: phase, type: string, description: "工期（一括 / 第1期 / 第2期 …。同じ団地名で複数行あり工期の記載がない場合は空欄）"}
+  - {name: address, type: string, description: 所在地（石川県の一覧による）}
+  - {name: units, type: integer, description: 戸数}
+  - {name: structure, type: string, description: 建築タイプ（例 従来型（プレハブ）、まちづくり型（木住協）、ふるさと回帰型（木住協））}
+  - {name: structure_type, type: string, description: 石川県の区分（従来型 / まちづくり型 / ふるさと回帰型。区分の記載がない場合は空欄）}
+  - {name: start_date, type: date, description: 着工日}
+  - {name: expected_completion, type: string, description: 完成見込み（県の一覧の記載の変遷。表現のまま）}
+  - {name: completion_date, type: date, description: 完成日}
+  - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
+  - {name: stage, type: string, description: 施工状況（完成）}
+  - {name: has_meeting_room, type: string, description: 集会所の有無（有 / 無）}
+  - {name: first_listed, type: string, description: 作成者が石川県の一覧で最初に記載を確認した一覧の日付（例 石川県（2024/1/10））}
+  - {name: note, type: string, description: メモ（新聞記事などの関連情報、作成時の注釈）}
+  - {name: as_of, type: date, description: データの更新日}
+  - {name: progress_source_url, type: url, description: 進捗の出典（石川県のページ）}
+  - {name: map_url, type: url, description: 地理院地図で位置を表示するURL}
+
+tables:
+  - id: housing_sites
+    path: data/housing-sites.csv
+    title: 団地一覧
+    description: 1行が1団地。工期が複数ある団地は1行にまとめ、代表点は最初の工期の点とする
+    key: [estate_id]
+    lat_column: lat
+    lon_column: lon
+    columns:
+      - {name: estate_id, type: string, description: 団地ID（この一覧での照合用）}
+      - {name: event, type: string, description: 災害コード（アーカイブ共通。2024-noto-peninsula-eq）}
+      - {name: disaster_name, type: string, description: 災害名（令和6年能登半島地震 / 令和6年奥能登豪雨）}
+      - {name: prefecture, type: string, description: 都道府県}
+      - {name: municipality, type: string, description: 市町}
+      - {name: name, type: string, description: 団地名}
+      - {name: facility, type: string, description: 建設地（工期で異なる場合はセミコロン区切り）}
+      - {name: address, type: string, description: 所在地（工期で異なる場合はセミコロン区切り）}
+      - {name: units, type: integer, description: 戸数（全工期の合計）, unit: 戸}
+      - {name: units_completed, type: integer, description: 完成戸数, unit: 戸}
+      - {name: n_phases, type: integer, description: 工期の数（石川県の一覧の行数）}
+      - {name: phases, type: string, description: 工期（セミコロン区切り）}
+      - {name: pref_estate_ids, type: string, description: 県管理仮設住宅団地ID（セミコロン区切り）}
+      - {name: structure, type: string, description: 建築タイプ（複数はセミコロン区切り）}
+      - {name: structure_type, type: string, description: 石川県の区分（従来型 / まちづくり型 / ふるさと回帰型）}
+      - {name: start_date, type: date, description: 着工日（複数工期は最初）}
+      - {name: completion_date, type: date, description: 完成日（複数工期は最後）}
+      - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
+      - {name: status, type: string, description: 施工状況（全期完成 / 整備中）}
+      - {name: has_meeting_room, type: string, description: 集会所の有無（いずれかの工期にあれば 有）}
+      - {name: lat, type: number, description: 緯度（JGD2011、十進度。最初の工期の点）}
+      - {name: lon, type: number, description: 経度（JGD2011、十進度。最初の工期の点）}
+      - {name: as_of, type: date, description: データの更新日}
+      - {name: progress_source_url, type: url, description: 進捗の出典（石川県のページ）}
+      - {name: map_url, type: url, description: 地理院地図で位置を表示するURL}
+  - id: municipality_summary
+    path: data/municipality-summary.csv
+    title: 市町別集計
+    key: [municipality]
+    columns:
+      - {name: municipality, type: string, description: 市町または合計}
+      - {name: row_type, type: string, description: 行の種類（municipality / total）}
+      - {name: estates, type: integer, description: 団地数}
+      - {name: units, type: integer, description: 戸数, unit: 戸}
+      - {name: estates_earthquake, type: integer, description: 団地数（能登半島地震）}
+      - {name: units_earthquake, type: integer, description: 戸数（能登半島地震）, unit: 戸}
+      - {name: estates_heavy_rain, type: integer, description: 団地数（奥能登豪雨）}
+      - {name: units_heavy_rain, type: integer, description: 戸数（奥能登豪雨）, unit: 戸}
+      - {name: estates_meeting_room, type: integer, description: 集会所のある団地数}
+      - {name: as_of, type: date, description: データの更新日}
+
+extra_assets: []
+related_maps:
+  - title: 令和6年能登半島地震・奥能登豪雨の建設型応急住宅団地（ダッシュボード）
+    url: https://masumura-lab.jp/dr_gis_test/dashboards/2024noto/
+related_publications: []
+keywords: [令和6年能登半島地震, 令和6年奥能登豪雨, 応急仮設住宅, 建設型応急住宅, 災害復興, 石川県, GIS]

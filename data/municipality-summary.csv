@@ -1,0 +1,12 @@
+municipality,row_type,estates,units,estates_earthquake,units_earthquake,estates_heavy_rain,units_heavy_rain,estates_meeting_room,as_of
+七尾市,municipality,13,575,13,575,0,0,3,2026-03-05
+輪島市,municipality,48,3161,44,2897,4,264,26,2026-03-05
+珠洲市,municipality,46,1740,45,1718,1,22,16,2026-03-05
+羽咋市,municipality,2,67,2,67,0,0,1,2026-03-05
+内灘町,municipality,6,95,6,95,0,0,0,2026-03-05
+志賀町,municipality,10,393,10,393,0,0,4,2026-03-05
+宝達志水町,municipality,1,4,1,4,0,0,0,2026-03-05
+中能登町,municipality,3,30,3,30,0,0,0,2026-03-05
+穴水町,municipality,19,532,19,532,0,0,5,2026-03-05
+能登町,municipality,16,571,16,571,0,0,5,2026-03-05
+合計,total,164,7168,159,6882,5,286,60,2026-03-05
